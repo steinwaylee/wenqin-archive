@@ -14,7 +14,7 @@ function hero() {
     photoURL(pic) +
     '"  alt="' +
     esc(e ? e.title + "现场" : title) +
-    '"><div class="wrap"><div class="kicker">Wenqin Archives　 /　2015 — 2026</div><h1>文琴键盘乐团<br>数字档案馆</h1><p>浙江大学 · 杭州　 /　 十二年琴声与记忆</p><div class="heroActions"><a class="cta" href="#library">浏览馆藏 ' +
+    '"><div class="wrap"><div class="kicker">Wenqin Archives　 /　2013 — 2026</div><h1>文琴键盘乐团<br>数字档案馆</h1><p>浙江大学 · 杭州　 /　 十四年琴声与记忆</p><div class="heroActions"><a class="cta" href="#library">浏览馆藏 ' +
     arrow +
     '</a><a class="film" href="https://www.bilibili.com/video/BV1Q54y1G7Qq/" target="_blank" rel="noopener noreferrer" aria-label="在 B 站观看乐团宣传片《心声》"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor"/><path d="M11 8.5 20 14 11 19.5Z" fill="currentColor"/></svg>宣传片《心声》</a></div><div class="row base"><div class="arrows"><button aria-label="上一张" onclick="move(-1)">←</button><button aria-label="下一张" onclick="move(1)">→</button><span>　0' +
     (slide + 1) +
@@ -50,7 +50,7 @@ function home() {
       keb("Explore", "馆藏索引") +
         '<div class="indexGrid">' +
         [
-          ["concerts", E.length, "场演出与预告"],
+          ["concerts", E.length, "场音乐会与讲座"],
           ["works", P.length, "条演奏记录"],
           ["people", N.length, "个演奏署名"],
           ["library", A.length, "篇公众号推文"],

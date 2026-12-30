@@ -881,6 +881,25 @@ article.bio {
   margin-left: 12px;
   font-weight: 400;
 }
+.roster-year {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 20px;
+  padding: 14px 0;
+}
+.roster-year + .roster-year { border-top: 1px solid var(--line); }
+.roster-year h4 {
+  margin: 0;
+  padding-top: 10px;
+  color: var(--red);
+  font: 600 21px/1.4 Georgia, serif;
+}
+.roster-year h4 span { display: block; margin-top: 4px; font-weight: 400; }
+@media (max-width: 800px) {
+  .roster-year { display: block; padding: 14px 0 8px; }
+  .roster-year h4 { padding: 0; font-size: 19px; }
+  .roster-year h4 span { display: inline; margin-left: 12px; }
+}
 .roster .names {
   row-gap: 2px;
 }
@@ -1144,4 +1163,23 @@ article.bio {
   .honor > div { grid-area: 2 / 1 / auto / -1; }
   .honor h3 { font-size: 19px; }
   .prize { font-size: 15px; }
+}
+
+/* Frame only the photograph inside the archived introduction screenshot. */
+.cover[data-scene="310"],
+.stage[data-scene="310"] {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1276 / 850;
+}
+.cover[data-scene="310"] img,
+.stage[data-scene="310"] img {
+  position: absolute;
+  width: 115.9875%;
+  max-width: none;
+  max-height: none;
+  left: -9.7963%;
+  top: -19.8824%;
+  height: auto;
 }

@@ -1,37 +1,47 @@
 const roleOf = new Map(
   Object.entries(G).flatMap(([role, names]) => names.map((n) => [n, role])),
 );
-function roster(names, query) {
-  return Object.keys(G)
-    .map((role) => {
-      const members = names.filter((n) => roleOf.get(n) === role);
-      if (!members.length) return "";
-      const links = members.map((n) => {
-        const href =
-          path("person", n) +
-          (query.size ? "&from=" + encodeURIComponent(query.toString()) : "");
-        return (
-          '<a href="' +
-          href +
-          '">' +
-          esc(n) +
-          '<span class="muted">' +
-          P.filter((p) => p.n.includes(n)).length +
-          " ↗</span></a>"
-        );
-      });
-      return (
-        '<section class="roster"><h3>' +
-        esc(role) +
-        '<span class="muted">' +
-        members.length +
-        ' 位</span></h3><div class="names">' +
-        links.join("") +
-        "</div></section>"
-      );
-    })
-    .join("");
+// Stable date order preserves the program order within each concert.
+const firstYear = new Map();
+const recordCounts = new Map();
+for (const piece of [...P].sort((a, b) => a.e.date.localeCompare(b.e.date))) {
+  for (const name of new Set(piece.n)) {
+    if (!firstYear.has(name)) firstYear.set(name, piece.e.date.slice(0, 4));
+    recordCounts.set(name, (recordCounts.get(name) || 0) + 1);
+  }
 }
+
+function roster(names, query) {
+  const matches = new Set(names);
+  const from = query.size ? "&from=" + encodeURIComponent(query.toString()) : "";
+  function grid(members) {
+    const links = members.map((name) =>
+      `<a href="${path("person", name)}${from}">${esc(name)}<span class="muted">${recordCounts.get(name)} ↗</span></a>`
+    );
+    return `<div class="names">${links.join("")}</div>`;
+  }
+
+  return Object.keys(G).map((role) => {
+    const members = names.filter((name) => roleOf.get(name) === role);
+    if (!members.length) return "";
+    let content;
+    if (role === "历届团员") {
+      const groups = new Map();
+      for (const [name, year] of firstYear) {
+        if (!matches.has(name) || roleOf.get(name) !== role) continue;
+        if (!groups.has(year)) groups.set(year, []);
+        groups.get(year).push(name);
+      }
+      content = Array.from(groups, ([year, group]) =>
+        `<div class="roster-year"><h4>${year}<span class="muted">${group.length} 位</span></h4>${grid(group)}</div>`
+      ).join("");
+    } else {
+      content = grid(members);
+    }
+    return `<section class="roster"><h3>${esc(role)}<span class="muted">${members.length} 位</span></h3>${content}</section>`;
+  }).join("");
+}
+
 function browse(k, params) {
   const lib = k === "library",
     people = k === "people",
@@ -60,16 +70,16 @@ function browse(k, params) {
       (lib
         ? "按推文发布日期排列。点击标题，在新标签页打开微信原文。"
         : people
-          ? "历届团员包括返校演出的团友。姓名旁的数字为收录的演奏记录数。"
+          ? "历届团员按馆藏中最早的演出年份分组，组内按演出日期和节目单顺序排列。姓名旁的数字为收录的演奏记录数。"
           : music
             ? "按场次、作品或乐章选录。点击演奏者姓名查看演出记录。"
-            : "按演出日期排列，只有预告依据的场次单独标注。") +
+            : "按日期排列，含音乐会和专题讲座。标为「节目单」的场次按原定安排收录。") +
       '</p><div class="tools"><input type="search" aria-label="搜索" placeholder="' +
       hint +
       '">' +
       (!people
         ? '<select id="year" aria-label="年份">' +
-          opts("全部年份", years) +
+          opts("全部年份", years(lib ? A : E)) +
           "</select>"
         : "") +
       (lib

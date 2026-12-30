@@ -29,7 +29,7 @@ const nav = {
   awards: "获奖荣誉",
   library: "馆藏文章",
 };
-const years = [...new Set(A.map((a) => a.date.slice(0, 4)))].sort().reverse();
+const years = (items) => [...new Set(items.map((a) => a.date.slice(0, 4)))].sort().reverse();
 const arrow =
   '<svg width="21" height="16" viewBox="0 0 21 16" stroke="currentColor" fill="none" stroke-width="1.3"><path d="M1 8h18m-6-6 6 6-6 6"/></svg>';
 const keb = (en, zh, more = "") =>
@@ -62,7 +62,7 @@ function cover(e) {
     photoURL(pic) +
     '"  alt="' +
     esc(e.title) +
-    (e.poster ? "海报" : e.group ? "演出合影" : "现场") +
+    ((e.pages ? "节目册" : e.photoNote) || (e.poster ? "海报" : e.group ? "演出合影" : "现场")) +
     '">'
   );
 }

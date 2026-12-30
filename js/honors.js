@@ -49,7 +49,10 @@ function profileHeader(name) {
   const intro = keb("Performer　/　" + esc(roleOf.get(name)), esc(name)) + biography(name);
   if (!Object.hasOwn(portraits, name)) return intro;
   const [id, pic] = portraits[name], event = eventBy(id);
+  const records = event.program.filter(([, , players]) => players.includes(name));
+  const partners = records.length === 1 ? records[0][2].filter(n => n !== name) : [];
+  const caption = partners.length ? " · 与" + partners.map(esc).join("、") + "同台" : "";
   return `<div class="profileIntro">
     <a href="#event/${id}"><img src="${photoURL(pic)}" alt="${esc(name)}参加《${esc(event.title)}》">
-      <span>${event.date}　${esc(event.title)} ↗</span></a><div>${intro}</div></div>`;
+      <span>${event.date}　${esc(event.title)}${caption} ↗</span></a><div>${intro}</div></div>`;
 }

@@ -2,7 +2,7 @@ function eventRow(e) {
   return (
     '<a class="item concert" href="#event/' +
     e.id +
-    '"><div class="cover">' +
+    '"><div class="cover" data-scene="' + e.id + '">' +
     cover(e) +
     "</div><div><time>" +
     e.date +
@@ -13,8 +13,8 @@ function eventRow(e) {
     "</span><span>" +
     e.status +
     "</span><span>" +
-    e.refs.length +
-    ' 篇资料</span></div></div><span class="more">→</span></a>'
+    (e.refs.length + Number(!!e.pages) + Number(!!e.official)) +
+    ' 份资料</span></div></div><span class="more">→</span></a>'
   );
 }
 function article(a, q = "") {
@@ -97,6 +97,7 @@ function piece(p, detail = false, person = "") {
   );
 }
 function program(e) {
+  if (e.speaker) return '<h3 class="sub">主讲人</h3>' + nameLinks([e.speaker]);
   const rows = P.filter((p) => p.e === e),
     regular = rows.filter((p) => !p.w.startsWith("返场")),
     encore = rows.filter((p) => p.w.startsWith("返场"));
@@ -133,7 +134,7 @@ function stage(e) {
     '"  alt="' +
     (pic === e.pair
       ? "小提琴演奏现场"
-      : alt[e.id] || esc(e.title) + (e.group ? "演出合影" : "现场")) +
+      : esc(e.photoNote || alt[e.id] || "") || esc(e.title) + (e.group ? "演出合影" : "现场")) +
     '">';
   return (
     '<div class="stage' +
@@ -150,7 +151,7 @@ function detail(e) {
   const poster = e.poster
     ? '<button class="posterButton" onclick="document.getElementById(&quot;zoom&quot;).showModal()">' +
       cover(e) +
-      '放大海报 ↗</button><dialog id="zoom" onclick="this.close()"><button>关闭 ×</button>' +
+      '放大' + (e.pages ? '节目册' : '海报') + ' ↗</button><dialog id="zoom" onclick="this.close()"><button>关闭 ×</button>' +
       cover(e) +
       "</dialog>"
     : "";
@@ -158,7 +159,7 @@ function detail(e) {
     '<section class="wrap detail"><a class="back" href="#concerts">← 音乐会索引</a><div class="' +
     (poster ? "posterHead" : "") +
     '"><div><time>' +
-    e.date +
+    e.date + (e.time ? " " + e.time : "") +
     "　 /　 " +
     e.place +
     "　 /　 " +
@@ -171,8 +172,12 @@ function detail(e) {
     poster +
     "</div>" +
     stage(e) +
+    (e.photoNote ? '<div class="muted">' + esc(e.photoNote) + "</div>" : "") +
     program(e) +
-    '<h3 class="sub">相关推文</h3>' +
+    '<h3 class="sub">相关资料</h3>' +
+    (e.pages ? '<p>《文琴键盘 2013–2015 节目单》 · 第 ' + e.pages + ' 页</p>' : '') +
+    (e.official ? '<p><a class="link" target="_blank" rel="noopener noreferrer" href="' +
+      esc(e.official) + '">浙大公共体育与艺术部 · ' + (e.officialLabel || (e.pic ? '演出回顾' : '艺术周预告')) + ' ↗</a></p>' : '') +
     e.refs.map((i) => article(art(i))).join("") +
     "</section>";
 }
