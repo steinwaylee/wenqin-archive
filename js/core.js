@@ -26,7 +26,7 @@ const nav = {
   concerts: "音乐会",
   works: "曲目",
   people: "演奏者",
-  timeline: "大事记",
+  awards: "获奖荣誉",
   library: "馆藏文章",
 };
 const years = [...new Set(A.map((a) => a.date.slice(0, 4)))].sort().reverse();

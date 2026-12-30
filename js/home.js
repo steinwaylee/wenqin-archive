@@ -75,10 +75,10 @@ function home() {
     "</div>" +
     wrap(
       keb(
-        "From the archive",
-        "乐团往事",
-        '<a class="more" href="#timeline">大事记 →</a>',
-      ) + [175, 252, 303].map((i) => eventRow(eventBy(i))).join(""),
+        "Honors",
+        "获奖荣誉",
+        '<a class="more" href="#awards">全部荣誉 →</a>',
+      ) + awardList(honors.slice(0, 3)),
     );
   hero();
 }
